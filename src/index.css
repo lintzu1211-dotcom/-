@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@custom-variant hc (&:where(.high-contrast, .high-contrast *));
+
+@layer base {
+  :root {
+    --font-sans: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    --font-serif: "Noto Serif TC", Georgia, serif;
+    --font-scale: 1;
+    --bg-canvas: #F7F8F9;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8FAFC;
+    --bg-muted: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border-color: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --accent-bg: #0E5A6F;
+    --accent-hover: #0A4657;
+    --accent-text: #0E5A6F;
+    --accent-fg: #FFFFFF;
+    --accent-soft-bg: #F0F9FF;
+    --focus-ring: #0E5A6F;
+  }
+
+  html.high-contrast {
+    color-scheme: dark;
+    --bg-canvas: #000000;
+    --bg-surface: #0A0A0A;
+    --bg-subtle: #141414;
+    --bg-muted: #1F1F1F;
+    --text-primary: #FFFFFF;
+    --text-secondary: #F8FAFC;
+    --text-muted: #E2E8F0;
+    --border-color: #FFFFFF;
+    --border-strong: #FFD600;
+    --accent-bg: #FFD600;
+    --accent-hover: #FFE44D;
+    --accent-text: #FFD600;
+    --accent-fg: #000000;
+    --accent-soft-bg: #1F1B00;
+    --focus-ring: #FFD600;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--font-scale));
+  }
+
+  html[data-font-scale="large"] {
+    --font-scale: 1.125;
+  }
+
+  html[data-font-scale="elder"] {
+    --font-scale: 1.25;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

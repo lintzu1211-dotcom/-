@@ -1,0 +1,10 @@
+{
+  "name": "福容大飯店福隆 AI 智慧友善服務系統",
+  "description": "專為高齡旅客、身心障礙旅客、行動不便者及一般旅客打造的福容大飯店福隆無障礙智慧旅宿服務系統，整合圖文導覽、智慧訂房、免排隊報到退房、即時客房支援、友善餐飲、意見回饋追蹤與 AI 智慧客服。",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
